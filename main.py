@@ -923,6 +923,24 @@ def main() -> int:
                 else:
                     logger.info("EventMonitor 已启用，但未加载到有效规则，跳过后台提醒任务")
 
+            # 新闻监控后台任务
+            if getattr(config, 'news_monitor_enabled', False):
+                from src.news_monitor import NewsMonitor
+                try:
+                    monitor = NewsMonitor(config=config)
+                    interval_minutes = max(5, getattr(config, 'news_monitor_interval_minutes', 5))
+                    logger.info("新闻监控已启用，轮询间隔: %d 分钟，运行时段: %s",
+                               interval_minutes, getattr(config, 'news_monitor_trading_windows', '08:15-16:30'))
+
+                    background_tasks.append({
+                        "task": monitor.run_once,
+                        "interval_seconds": interval_minutes * 60,
+                        "run_immediately": False,
+                        "name": "news_monitor",
+                    })
+                except Exception as exc:
+                    logger.warning("新闻监控初始化失败: %s", exc)
+
             run_with_schedule(
                 task=scheduled_task,
                 schedule_time=config.schedule_time,

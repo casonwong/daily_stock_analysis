@@ -9,4 +9,4 @@
 **{{ e.stock_name }}({{ e.result.code }})** {{ e.signal_emoji }} {{ e.localized_operation_advice }} | {{ labels.score_label }} {{ e.result.sentiment_score }} | {{ one }}
 {% endfor %}
 
-*{{ report_timestamp }}*
+*{{ report_timestamp }}*{% if llm_model_name %} | *{{ labels.analysis_model_label }}：{{ llm_model_name }}*{% endif %}

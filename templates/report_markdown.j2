@@ -157,3 +157,4 @@
 {% endif %}
 
 *{{ labels.generated_at_label }}：{{ report_timestamp }}*
+{% if llm_model_name %}*{{ labels.analysis_model_label }}：{{ llm_model_name }}*{% endif %}

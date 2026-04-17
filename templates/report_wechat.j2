@@ -75,4 +75,4 @@
 {% endfor %}
 {% endif %}
 
-*{{ labels.report_time_label }}: {{ report_timestamp[11:16] }}*
+*{{ labels.report_time_label }}: {{ report_timestamp[11:16] }}*{% if llm_model_name %} | {{ labels.analysis_model_label }}：{{ llm_model_name }}{% endif %}

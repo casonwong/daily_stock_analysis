@@ -542,12 +542,16 @@ class NotificationService(
         report_language = self._get_report_language(results)
         labels = get_report_labels(report_language)
 
+        config = get_config()
+        llm_model_name = getattr(config, "litellm_model", "") or ""
+
         # 标题
         report_lines = [
             f"# 📅 {report_date} {labels['report_title']}",
             "",
             f"> {labels['analyzed_prefix']} **{len(results)}** {labels['stock_unit']} | "
-            f"{labels['generated_at_label']}：{datetime.now().strftime('%H:%M:%S')}",
+            f"{labels['generated_at_label']}：{datetime.now().strftime('%H:%M:%S')}"
+            + (f" | {labels.get('analysis_model_label', 'Model')}：{llm_model_name}" if llm_model_name else ""),
             "",
             "---",
             "",
@@ -727,9 +731,11 @@ class NotificationService(
                 ])
         
         # 底部信息（去除免责声明）
+        _llm = getattr(get_config(), "litellm_model", "") or ""
+        _model_suffix = f" | {labels.get('analysis_model_label', 'Model')}：{_llm}" if _llm else ""
         report_lines.extend([
             "",
-            f"*{labels['generated_at_label']}：{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}*",
+            f"*{labels['generated_at_label']}：{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}*{_model_suffix}",
         ])
         
         return "\n".join(report_lines)
@@ -1059,9 +1065,11 @@ class NotificationService(
                 ])
         
         # 底部（去除免责声明）
+        _llm2 = getattr(get_config(), "litellm_model", "") or ""
+        _model_suffix2 = f" | {labels.get('analysis_model_label', 'Model')}：{_llm2}" if _llm2 else ""
         report_lines.extend([
             "",
-            f"*{labels['generated_at_label']}：{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}*",
+            f"*{labels['generated_at_label']}：{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}*{_model_suffix2}",
         ])
         
         return "\n".join(report_lines)

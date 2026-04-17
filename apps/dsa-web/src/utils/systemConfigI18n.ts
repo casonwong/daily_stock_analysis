@@ -82,6 +82,10 @@ const fieldTitleMap: Record<string, string> = {
   BACKTEST_MIN_AGE_DAYS: '回测最小历史天数',
   BACKTEST_ENGINE_VERSION: '回测引擎版本',
   BACKTEST_NEUTRAL_BAND_PCT: '回测中性区间阈值（%）',
+  NEWS_MONITOR_ENABLED: '持仓新闻监控',
+  NEWS_MONITOR_INTERVAL_MINUTES: '新闻监控轮询间隔',
+  NEWS_MONITOR_TRADING_WINDOWS: '新闻监控运行时段',
+  NEWS_MONITOR_SENSITIVITY: '新闻监控敏感度',
 };
 
 const fieldDescriptionMap: Record<string, string> = {
@@ -144,6 +148,10 @@ const fieldDescriptionMap: Record<string, string> = {
   BACKTEST_MIN_AGE_DAYS: '仅回测早于该天数的分析记录。',
   BACKTEST_ENGINE_VERSION: '回测引擎版本标识，用于区分结果版本。',
   BACKTEST_NEUTRAL_BAND_PCT: '中性区间阈值百分比，例如 2 表示 -2%~+2%。',
+  NEWS_MONITOR_ENABLED: '开启后后台定时轮询持仓股票新闻，命中关键词时自动推送飞书告警。',
+  NEWS_MONITOR_INTERVAL_MINUTES: '轮询间隔（分钟），最低 5 分钟。',
+  NEWS_MONITOR_TRADING_WINDOWS: '仅在指定时段内运行，格式 HH:MM-HH:MM，逗号分隔支持多段。',
+  NEWS_MONITOR_SENSITIVITY: '严格模式仅匹配暴雷/退市等极端事件；宽松模式额外包含增持/分红/中标等常见事件。',
 };
 
 export function getCategoryTitleZh(category: SystemConfigCategory, fallback?: string): string {

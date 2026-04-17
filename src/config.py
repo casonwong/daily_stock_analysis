@@ -538,6 +538,12 @@ class Config:
     agent_event_monitor_interval_minutes: int = 5  # Polling interval for event monitor background checks
     agent_event_alert_rules_json: str = ""  # JSON array of serialized EventMonitor rules
 
+    # === 持仓新闻监控 ===
+    news_monitor_enabled: bool = False  # Enable portfolio news monitoring in schedule mode
+    news_monitor_interval_minutes: int = 5  # Polling interval for news monitor (minutes)
+    news_monitor_trading_windows: str = "08:15-16:30"  # Active time windows (HH:MM-HH:MM, comma-separated)
+    news_monitor_sensitivity: str = "loose"  # Keyword sensitivity: strict or loose
+
     # === 通知配置（可同时配置多个，全部推送）===
     
     # 企业微信 Webhook
@@ -1222,6 +1228,15 @@ class Config:
                 minimum=1,
             ),
             agent_event_alert_rules_json=os.getenv('AGENT_EVENT_ALERT_RULES_JSON', ''),
+            news_monitor_enabled=os.getenv('NEWS_MONITOR_ENABLED', 'false').lower() == 'true',
+            news_monitor_interval_minutes=parse_env_int(
+                os.getenv('NEWS_MONITOR_INTERVAL_MINUTES'),
+                default=5,
+                field_name='NEWS_MONITOR_INTERVAL_MINUTES',
+                minimum=1,
+            ),
+            news_monitor_trading_windows=os.getenv('NEWS_MONITOR_TRADING_WINDOWS', '08:15-16:30'),
+            news_monitor_sensitivity=os.getenv('NEWS_MONITOR_SENSITIVITY', 'loose'),
             wechat_webhook_url=os.getenv('WECHAT_WEBHOOK_URL'),
             feishu_webhook_url=os.getenv('FEISHU_WEBHOOK_URL'),
             feishu_webhook_secret=os.getenv('FEISHU_WEBHOOK_SECRET'),
